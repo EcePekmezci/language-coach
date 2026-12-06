@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Coach</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-mascot-theme="aurora">
+  <header class="site-header">
+    <a href="/" class="brand">Language Coach</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/challenge">Daily Challenge</a>
+      <a href="/progress">Progress</a>
+      <a href="/flashcards" id="flashcardsLink">My Flashcards</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <section id="errorBanner" class="notice error" hidden></section>
+
+    <section id="startView" class="card start-card">
+      <img class="welcome-mascot mascot-frame" data-mascot-animation src="/assets/mascot-states/idle/frame-00.png" alt="A smiling rocket-cat language coach">
+      <p class="mascot-state" data-mascot-state-label>Focused coaching mode</p>
+      <p class="eyebrow hero-eyebrow">Voice practice, made conversational</p>
+      <h1>Choose today’s session</h1>
+      <p class="lede">Your choices are not remembered—confirm what you want to practise each time.</p>
+      <label for="languageSelect">Target language</label>
+      <select id="languageSelect" class="language-select"><option value="">Choose a language</option></select>
+      <fieldset id="levelSelector">
+        <legend>Proficiency level</legend>
+      </fieldset>
+      <fieldset class="mascot-theme-picker">
+        <legend>Mascot backdrop</legend>
+        <div class="theme-options">
+          <label class="theme-choice"><input type="radio" name="mascotTheme" value="aurora"><span class="theme-swatch aurora"></span><span>Aurora</span></label>
+          <label class="theme-choice"><input type="radio" name="mascotTheme" value="sky"><span class="theme-swatch sky"></span><span>Sky</span></label>
+          <label class="theme-choice"><input type="radio" name="mascotTheme" value="sunset"><span class="theme-swatch sunset"></span><span>Sunset</span></label>
+          <label class="theme-choice"><input type="radio" name="mascotTheme" value="midnight"><span class="theme-swatch midnight"></span><span>Midnight</span></label>
+        </div>
+      </fieldset>
+      <button id="startButton" class="primary" disabled>Start Session</button>
+    </section>
+
+    <section id="sessionView" class="card" hidden>
+      <div class="session-head">
+        <div>
+          <p class="eyebrow">Live conversation</p>
+          <h1>Talk with your coach</h1>
+        </div>
+        <span id="activeBadge" class="badge"></span>
+      </div>
+      <p id="connectionStatus" class="status" aria-live="polite">Preparing microphone…</p>
+      <div class="voice-controls" aria-label="Coach voice controls">
+        <button id="coachVoiceButton" class="voice-button" type="button" aria-pressed="true">🔊 Coach voice on</button>
+        <label for="coachVolume">Volume <input id="coachVolume" type="range" min="0" max="1" value="1" step="0.05"></label>
+      </div>
+      <button id="recordButton" class="record" disabled>Start recording</button>
+      <p class="recording-help">Your microphone is off until you start recording. Stop recording when you are ready for the coach’s reply.</p>
+      <div class="conversation-stage">
+        <aside class="coach-side" aria-label="Your coach">
+          <img class="mascot-frame" data-mascot-animation src="/assets/mascot-states/idle/frame-00.png" alt="Your smiling rocket-cat coach">
+          <strong>Your coach</strong>
+          <span class="coach-state" data-mascot-state-label>Focused coaching mode</span>
+        </aside>
+        <div id="transcript" class="transcript" aria-live="polite">
+          <p class="empty-state">Your conversation will appear here.</p>
+        </div>
+      </div>
+      <button id="stopButton" class="danger">Stop &amp; create summary</button>
+    </section>
+
+    <section id="summaryView" class="summary" hidden>
+      <div class="summary-title"><div><p class="eyebrow">Session complete</p><h2>Your learning notes</h2></div><button id="newSessionButton" class="secondary">New session</button></div>
+      <div class="summary-grid">
+        <article class="card"><h3>Mistakes to revisit</h3><div id="mistakesList"></div></article>
+        <article class="card"><h3>New &amp; difficult words</h3><div id="sessionCards"></div></article>
+      </div>
+    </section>
+
+    <section id="flashcardsView" class="card" hidden>
+      <p class="eyebrow">Saved learning</p><h1>My Flashcards</h1>
+      <div class="filters"><label>Language <select id="flashLanguage"><option value="">All languages</option></select></label><label>Level <select id="flashLevel"><option value="">All levels</option></select></label></div>
+      <div id="savedCards" class="flashcard-grid"></div>
+    </section>
+
+    <section id="progressView" class="dashboard" hidden>
+      <div class="dashboard-hero card">
+        <div>
+          <p class="eyebrow">Your momentum</p>
+          <h1>Keep the conversation going</h1>
+          <p class="lede">Small, regular sessions turn into confident speaking.</p>
+        </div>
+        <aside class="dashboard-mascot">
+          <img class="mascot-frame" data-mascot-animation src="/assets/mascot-states/idle/frame-00.png" alt="Your rocket-cat coach celebrating your progress">
+          <span data-mascot-state-label>Focused coaching mode</span>
+        </aside>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card streak"><p>Current streak</p><strong id="progressStreak">0</strong><span>practice days</span></article>
+        <article class="metric-card"><p>This week</p><strong id="progressGoal">0/5</strong><span>practice-day goal</span></article>
+        <article class="metric-card"><p>Words saved</p><strong id="progressWords">0</strong><span>for future review</span></article>
+        <article class="metric-card"><p>Sessions</p><strong id="progressSessions">0</strong><span>completed conversations</span></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="card progress-card">
+          <div class="card-heading"><div><p class="eyebrow">Last 7 days</p><h2>Practice rhythm</h2></div><a class="text-link" href="/challenge">Try today’s challenge</a></div>
+          <div id="progressGraph" class="progress-graph" aria-label="Seven day practice graph"></div>
+          <p id="progressGoalDetail" class="progress-note"></p>
+        </article>
+        <article class="card progress-card">
+          <p class="eyebrow">Recent activity</p><h2>Learning log</h2>
+          <ul id="progressRecent" class="progress-recent"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="challengeView" class="challenge-page" hidden>
+      <div class="challenge-hero card">
+        <div>
+          <p class="eyebrow">Daily mini challenge</p>
+          <h1>One focused speaking sprint</h1>
+          <p class="lede">Finish three tiny prompts and count today as a practice day.</p>
+          <div class="challenge-filters">
+            <label for="challengeLanguage">Target language <select id="challengeLanguage"></select></label>
+            <label for="challengeLevel">Level <select id="challengeLevel"></select></label>
+          </div>
+        </div>
+        <aside class="challenge-mascot">
+          <img class="mascot-frame" data-mascot-animation src="/assets/mascot-states/idle/frame-00.png" alt="Your rocket-cat coach ready for a challenge">
+          <span data-mascot-state-label>Focused coaching mode</span>
+        </aside>
+      </div>
+      <article class="challenge-card card">
+        <div class="challenge-heading"><div><p id="challengeDate" class="eyebrow"></p><h2 id="challengeTitle">Today’s speaking sprint</h2></div><span class="challenge-badge">3 prompts</span></div>
+        <p id="challengeIntro" class="challenge-intro"></p>
+        <ol id="challengeTasks" class="challenge-tasks"></ol>
+        <button id="completeChallengeButton" class="primary challenge-complete" type="button">Mark today’s challenge complete</button>
+      </article>
+    </section>
+  </main>
+  <audio id="remoteAudio" autoplay></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "format": "transparent PNG",
+  "frame_size": [
+    384,
+    384
+  ],
+  "states": {
+    "idle": {
+      "frames": 48,
+      "fps": 24,
+      "description": "gentle hover, blink, and jet pulse"
+    },
+    "listening": {
+      "frames": 36,
+      "fps": 24,
+      "description": "attentive hover while the learner records"
+    },
+    "wave": {
+      "frames": 30,
+      "fps": 24,
+      "description": "short hello or goodbye wave"
+    }
+  }
+}
